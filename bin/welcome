@@ -1,0 +1,48 @@
+#! /bin/bash
+
+tput civis
+
+trap 'tput cnorm' EXIT
+
+theme=${1:-web_milk}
+
+if [ -d ${XDG_DATA_HOME:-$HOME/.local/share}/welcome/themes/$theme ]; then
+	theme_path=${XDG_DATA_HOME:-$HOME/.local/share}/welcome/themes/$theme 
+
+elif [ -d /usr/local/share/welcome/themes/$theme ]; then
+	theme_path=/usr/local/share/welcome/themes/$theme
+else
+	echo "no theme was found" >&2
+	exit 1
+fi
+
+if [ ! -f $theme_path/theme.conf ]; then
+	echo "no theme confing was found" >&2
+	exit 1
+else
+	source $theme_path/theme.conf
+fi
+
+if [ ! -d $theme_path/frames ]; then
+	echo "no frames was found" >&2
+	exit 1
+else
+	frames_path=$theme_path/frames
+fi
+
+
+echo "$AUTHOR"
+
+for i in ${SEQUENCE[@]};
+do
+	time=$(echo "$i" | cut -d':' -f2)
+	frame=$(echo "$i" | cut -d':' -f1) 
+	echo "duration for $frame is $time"
+	clear
+	cat "$frames_path"/"$frame"
+	sleep $time
+done
+	
+echo "welcome to $(echo $SSH_CLIENT | awk '{print $1}') $USER"
+
+tput cnorm

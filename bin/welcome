@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
 
+if [[ ! -t 1  ]]; then
+	exit 
+fi
+
 tput civis
 
 trap 'tput cnorm' EXIT ERR SIGTERM SIGINT

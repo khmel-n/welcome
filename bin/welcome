@@ -57,10 +57,10 @@ playback () {
 data_fetch
 
  
-if [[ $(tput lines) -gt $MIN_LINES && $(tput cols) -gt $MIN_COLS ]]; then
+if [[ $(tput lines) -ge $MIN_LINES && $(tput cols) -ge $MIN_COLS ]]; then
 	playback
 else
 	echo "$TOO_SMLL"
 fi
 
-echo "welcome to $(echo $SSH_CLIENT | awk '{print $1}') $USER"
+echo "welcome $USER"
